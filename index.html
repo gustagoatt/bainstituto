@@ -133,23 +133,6 @@ header.solido .nav-marca span{opacity:1;transform:none}
 .gal-barra{margin:6vh 6vw 0;height:1px;background:var(--linha);position:relative}
 .gal-barra i{position:absolute;left:0;top:0;height:1px;width:0;background:var(--vinho)}
 
-/* LIVRO DE VISITAS */
-.livro{padding:180px 0;text-align:center}
-.livro .rotulo{display:block;margin-bottom:24px}
-.livro h2{font-family:var(--t1);font-weight:400;font-size:clamp(28px,3vw,40px);color:var(--vinho);margin-bottom:80px}
-.pagina{max-width:820px;margin:0 auto;position:relative;min-height:240px}
-.entrada{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease, visibility .9s}
-.entrada.ativa{position:relative;opacity:1;visibility:visible}
-.entrada .modelo{display:inline-block;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--dourado);border:1px dashed var(--dourado);padding:5px 12px;margin-bottom:34px}
-.entrada blockquote{font-family:var(--t2);font-style:italic;font-size:clamp(24px,2.8vw,36px);line-height:1.38;color:var(--tinta)}
-.entrada cite{display:block;margin-top:36px;font-style:normal}
-.folhear{display:flex;justify-content:center;align-items:center;gap:30px;margin-top:60px}
-.folhear button{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--cinza);transition:color .3s;padding:8px 0}
-.folhear button:hover{color:var(--vinho)}
-.pontos{display:flex;gap:10px}
-.pontos span{width:22px;height:1px;background:var(--linha);transition:background .4s}
-.pontos span.on{background:var(--vinho)}
-
 /* VISITA / AGENDAMENTO */
 .visita{background:var(--parede-2);padding:170px 0}
 .visita-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
@@ -231,7 +214,7 @@ footer .copy{font-size:11.5px;color:var(--cinza);letter-spacing:.06em}
   .burger{display:block}
   header.aberto{background:var(--parede)}
   header.aberto .nav-marca span{opacity:1;transform:none}
-  .sobre,.sala,.livro,.visita,.faq{padding:110px 0}
+  .sobre,.sala,.visita,.faq{padding:110px 0}
   .sobre-grid{grid-template-columns:1fr;gap:60px}
   .sobre-grid .quadro{max-width:420px;width:100%}
   .placa{grid-column:1}
@@ -388,36 +371,6 @@ footer .copy{font-size:11.5px;color:var(--cinza);letter-spacing:.06em}
   </div>
 </section>
 
-<!-- LIVRO DE VISITAS -->
-<section class="livro" id="depoimentos">
-  <div class="wrap">
-    <span class="rotulo ap">Livro de visitas</span>
-    <h2 class="ap">O que fica depois da visita.</h2>
-    <div class="pagina ap" id="pagina">
-      <figure class="entrada ativa">
-        <span class="modelo">Modelo · substituir</span>
-        <blockquote>“[Depoimento real da cliente 1.]”</blockquote>
-        <cite class="rotulo v">[Nome da cliente 1]</cite>
-      </figure>
-      <figure class="entrada">
-        <span class="modelo">Modelo · substituir</span>
-        <blockquote>“[Depoimento real da cliente 2.]”</blockquote>
-        <cite class="rotulo v">[Nome da cliente 2]</cite>
-      </figure>
-      <figure class="entrada">
-        <span class="modelo">Modelo · substituir</span>
-        <blockquote>“[Depoimento real da cliente 3.]”</blockquote>
-        <cite class="rotulo v">[Nome da cliente 3]</cite>
-      </figure>
-    </div>
-    <div class="folhear">
-      <button id="ant" aria-label="Depoimento anterior">Anterior</button>
-      <div class="pontos" id="pontos"><span class="on"></span><span></span><span></span></div>
-      <button id="prox" aria-label="Próximo depoimento">Próxima</button>
-    </div>
-  </div>
-</section>
-
 <!-- SUA VISITA -->
 <section class="visita" id="visita">
   <div class="wrap visita-grid">
@@ -570,18 +523,6 @@ footer .copy{font-size:11.5px;color:var(--cinza);letter-spacing:.06em}
   window.addEventListener("resize", mede);
   window.addEventListener("load", mede);
   mede(); aoRolar();
-
-  // Livro de visitas
-  var entradas = document.querySelectorAll(".entrada"), pontos = document.querySelectorAll("#pontos span"), atual = 0, timer;
-  function mostra(i){
-    atual = (i + entradas.length) % entradas.length;
-    entradas.forEach(function(e,k){ e.classList.toggle("ativa", k === atual); });
-    pontos.forEach(function(p,k){ p.classList.toggle("on", k === atual); });
-  }
-  function auto(){ clearInterval(timer); timer = setInterval(function(){ mostra(atual + 1); }, 7000); }
-  document.getElementById("ant").addEventListener("click", function(){ mostra(atual - 1); auto(); });
-  document.getElementById("prox").addEventListener("click", function(){ mostra(atual + 1); auto(); });
-  auto();
 
   // Formulário em frase
   var fNome = document.getElementById("fNome"), fWhats = document.getElementById("fWhats"), fProc = document.getElementById("fProc"), aviso = document.getElementById("aviso");

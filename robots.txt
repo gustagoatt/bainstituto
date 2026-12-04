@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bainstituto.vercel.app/sitemap.xml

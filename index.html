@@ -71,7 +71,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* Menu */
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .5s, box-shadow .5s}
 header.solido{background:rgba(243,236,226,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--linha)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav{display:flex;align-items:center;justify-content:center;height:76px}
 .nav-marca{display:flex;align-items:center;gap:14px;color:var(--vinho)}
 .nav-marca svg{width:30px;height:29px}
 .nav-marca span{font-family:var(--t1);font-size:13px;letter-spacing:.3em;opacity:0;transform:translateX(-6px);transition:.6s}
@@ -235,6 +235,7 @@ footer .copy{font-size:11.5px;color:var(--cinza);letter-spacing:.06em}
   .nav ul a{display:block;padding:16px 0;font-size:11px}
   .nav ul .ag{display:inline-block;margin-top:14px}
   .burger{display:block}
+  .nav{justify-content:flex-end}
   header.aberto{background:var(--parede)}
   header.aberto .nav-marca span{opacity:1;transform:none}
   .sobre,.sala,.visita,.faq{padding:110px 0}
@@ -286,10 +287,6 @@ footer .copy{font-size:11.5px;color:var(--cinza);letter-spacing:.06em}
 
 <header id="topo">
   <div class="wrap nav">
-    <a href="#inicio" class="nav-marca" aria-label="Instituto Brunna Araujo, início">
-      <svg viewBox="0 0 441 424"><use href="#marca"/></svg>
-      <span>BRUNNA ARAUJO</span>
-    </a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
     <ul id="menu">
       <li><a href="#fundadora">A fundadora</a></li>
